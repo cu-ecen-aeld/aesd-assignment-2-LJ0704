@@ -8,8 +8,10 @@ then
 	if [ $# -eq 1 ]
 	then 
 		echo "Error: Second Parameter is missing"
+		echo "Fix: You need to input First Parameter as full path to a file and Second Parameter as text string that will be written in the file"
 	else
 		echo "Error: First and Second Parameter are not present"
+		echo "Fix: You need to input First Parameter as full path to a file and Second Parameter as text string that will be written in the file"
 	fi
 exit 1
 fi
