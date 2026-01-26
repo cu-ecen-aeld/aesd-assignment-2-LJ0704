@@ -1,9 +1,14 @@
+#Reference: https://makefiletutorial.com/
 
-CC ?= gcc
-CFLAGS ?= -Wall -Wextra -O2
+#Setting Compiler to Cross compiler
+CC := $(CROSS_COMPILE)gcc
+
+#Compiler Flags
+CFLAGS := -Wall -Wextra -O2
 
 TARGET = writer
 
+#List of sources
 SRCS = writer.c
 OBJS = $(SRCS:.c=.o)
 
@@ -15,13 +20,9 @@ $(TARGET): $(OBJS)
 # Compile .c to .o
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
+	
 # Clean target
 clean:
 	rm -f $(TARGET) $(OBJS)
-
-# Support cross-compilation
-ifdef CROSS_COMPILE
-CC := $(CROSS_COMPILE)gcc
-endif
 
 .PHONY: all clean
